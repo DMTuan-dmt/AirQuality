@@ -40,8 +40,8 @@ Adafruit_BME280 bme;
 #define ADC_Bit_Resolution 12
 #define Type "MQ-135"
 MQUnifiedsensor MQ135(Board, Voltage_Resolution, ADC_Bit_Resolution, Pin, Type);
-const float TEMP_CALIB = 24.62;    
-const float HUM_CALIB = 70.48;     
+const float TEMP_CALIB = 24.62;    //Thông số môi trường tại thời điểm hiệu chuẩn
+const float HUM_CALIB = 70.48;    //Thông số môi trường tại thời điểm hiệu chuẩn     
 
 #define PMS_RX_PIN 16
 #define PMS_TX_PIN 17
@@ -52,7 +52,7 @@ const float bp_pm25[] = {0, 25, 50, 80, 150, 250, 350, 500};
 const float bp_pm10[] = {0, 50, 150, 250, 350, 420, 500, 600};
 const float aqi_i[] = {0, 50, 100, 150, 200, 300, 400, 500};
 
-// --- CÁC HÀM PHỤ TRỢ (Giữ nguyên) ---
+// --- CÁC HÀM PHỤ TRỢ ---
 void appendFile(fs::FS &fs, const char * path, const char * message){
     File file = fs.open(path, FILE_APPEND);
     if(file){ file.print(message); file.close(); }
